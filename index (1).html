@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101d2b">
+  <meta name="description" content="TÜBİTAK 1001 destekli 224M281 projesi: PEM yakıt hücreleri için tek katmanlı, yüksek performanslı gaz difüzyon katmanları ve elektrotların geliştirilmesi.">
+  <title>224M281 | PEM Yakıt Hücresi Araştırma Projesi</title>
+  <style>
+    :root {
+      --ink: #172533;
+      --muted: #667785;
+      --paper: #f6f7f4;
+      --white: #fff;
+      --navy: #101d2b;
+      --navy-2: #182b3d;
+      --teal: #47c3b2;
+      --teal-dark: #168f83;
+      --line: #dce3e2;
+      --gold: #d4ad70;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.65; }
+    a { color: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .topline { background: #0a1520; color: #cfdbdf; font-size: 12px; letter-spacing: .06em; }
+    .topline .wrap { min-height: 37px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .topline a { text-decoration:none; }
+    .topline a:hover { color: var(--teal); }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(16,29,43,.96); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,.1); }
+    .nav { min-height: 76px; display:flex; align-items:center; justify-content:space-between; gap:26px; }
+    .brand { display:flex; align-items:center; gap:14px; text-decoration:none; color:white; min-width:220px; }
+    .brand strong { display:block; font-size:13px; letter-spacing:.13em; line-height:1.25; }
+    .brand small { display:block; color:#9fb0bb; font-size:10px; letter-spacing:.17em; margin-top:4px; }
+    .navlinks { display:flex; align-items:center; gap:25px; }
+    .navlinks a { color:#d5dfe3; text-decoration:none; font-size:12px; letter-spacing:.04em; transition:color .2s; }
+    .navlinks a:hover { color:var(--teal); }
+    .navtools { display:flex; gap:7px; align-items:center; }
+    .lang { border:1px solid rgba(255,255,255,.22); background:transparent; color:#d5dfe3; border-radius:30px; padding:7px 10px; font:600 10px var(--sans); cursor:pointer; }
+    .lang.active { background:var(--teal); color:#0e242c; border-color:var(--teal); }
+    .menu-btn { display:none; border:1px solid rgba(255,255,255,.25); background:none; color:white; border-radius:8px; padding:8px 11px; cursor:pointer; }
+    .hero { background:var(--navy); color:white; position:relative; overflow:hidden; isolation:isolate; }
+    .hero::before { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at 77% 42%, rgba(55,166,157,.19), transparent 42%), linear-gradient(115deg, transparent 45%, rgba(255,255,255,.025)); z-index:-1; }
+    .hero-grid { min-height:520px; display:grid; grid-template-columns:1fr; align-items:center; gap:42px; padding-top:72px; padding-bottom:68px; }
+    .hero-grid > div:first-child { max-width:850px; }
+    .hero-copy { max-width:680px; }
+    .eyebrow { display:flex; align-items:center; gap:12px; text-transform:uppercase; color:var(--teal); letter-spacing:.2em; font-size:10px; font-weight:700; }
+    .eyebrow::before { content:""; width:34px; height:1px; background:var(--teal); }
+    h1 { font:500 clamp(42px,5.2vw,68px)/1.08 var(--serif); letter-spacing:-.035em; margin:23px 0 22px; max-width:650px; }
+    h1 em { color:var(--teal); font-style:normal; }
+    .hero-copy { color:#c1cdd2; font-size:16px; max-width:550px; line-height:1.8; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:12px; text-decoration:none; border-radius:3px; padding:13px 19px; font-size:12px; font-weight:700; letter-spacing:.04em; transition:transform .2s, background .2s; }
+    .btn:hover { transform:translateY(-2px); }
+    .btn-primary { color:#0d252b; background:var(--teal); }
+    .btn-outline { color:white; border:1px solid rgba(255,255,255,.35); }
+    .hero-note { margin-top:34px; color:#91a4ad; font-size:11px; letter-spacing:.04em; }
+    .hero-meta { background:#182b3d; border-top:1px solid rgba(255,255,255,.08); }
+    .meta-grid { display:grid; grid-template-columns:repeat(4,1fr); }
+    .meta-item { padding:23px 22px 24px 0; border-right:1px solid rgba(255,255,255,.1); }
+    .meta-item:not(:first-child) { padding-left:25px; }
+    .meta-item:last-child { border:0; }
+    .meta-item span { display:block; color:#91a7b1; font-size:9px; letter-spacing:.16em; text-transform:uppercase; }
+    .meta-item strong { display:block; color:#f2f5f3; margin-top:5px; font:500 18px var(--serif); }
+    section { padding:105px 0; }
+    .section-head { display:grid; grid-template-columns:.65fr 1.35fr; gap:55px; margin-bottom:52px; }
+    .section-no { color:var(--teal-dark); font-size:11px; font-weight:800; letter-spacing:.18em; }
+    .section-kicker { color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.18em; margin-top:9px; }
+    h2 { font:500 clamp(34px,4vw,48px)/1.16 var(--serif); letter-spacing:-.025em; margin:0 0 18px; color:var(--ink); }
+    .section-intro { max-width:680px; color:var(--muted); margin:0; font-size:15px; }
+    .about { background:#fff; }
+    .about-content { display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:start; }
+    .project-title { font:500 25px/1.35 var(--serif); color:#213a49; margin:0 0 18px; }
+    .about-text { color:#60717c; font-size:14px; }
+    .text-link { display:inline-flex; align-items:center; gap:11px; margin-top:18px; color:var(--teal-dark); text-decoration:none; font-size:12px; font-weight:800; border-bottom:1px solid #a6d8d1; padding-bottom:5px; }
+    .focus-card { padding:33px; background:#f1f5f3; border:1px solid #e2ebe7; position:relative; }
+    .focus-card::before { content:""; position:absolute; top:0; left:0; width:4px; height:100%; background:var(--teal); }
+    .focus-card .small-cap { color:var(--teal-dark); font-size:10px; font-weight:800; letter-spacing:.18em; }
+    .focus-card h3 { font:500 27px/1.3 var(--serif); margin:14px 0; }
+    .focus-card p { margin:0; color:var(--muted); font-size:13px; }
+    .approach { background:var(--paper); }
+    .stages { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-bottom:62px; }
+    .stage { padding:25px 26px 29px 0; position:relative; }
+    .stage:not(:first-child) { padding-left:26px; border-left:1px solid var(--line); }
+    .stage-num { color:var(--teal-dark); font-size:11px; font-weight:800; letter-spacing:.14em; }
+    .stage h3 { font:500 23px var(--serif); margin:12px 0 5px; }
+    .stage p { color:var(--muted); font-size:12px; margin:0; }
+    .research-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .research-card { background:white; border:1px solid #e6ebe8; padding:27px 25px 29px; min-height:245px; transition:transform .2s, box-shadow .2s; }
+    .research-card:hover { transform:translateY(-4px); box-shadow:0 15px 35px rgba(23,37,51,.07); }
+    .card-symbol { display:grid; place-items:center; width:39px; height:39px; border:1px solid #b9ddd6; color:var(--teal-dark); font:18px var(--serif); border-radius:50%; margin-bottom:23px; }
+    .card-tag { color:var(--teal-dark); font-size:9px; font-weight:800; letter-spacing:.13em; }
+    .research-card h3 { font:500 23px/1.2 var(--serif); margin:10px 0 10px; }
+    .research-card p { margin:0; color:var(--muted); font-size:12px; }
+    .team { background:#fff; }
+    .team-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+    .person { padding:29px; border:1px solid var(--line); display:grid; grid-template-columns:58px 1fr; gap:20px; align-items:start; }
+    .initials { width:58px; height:58px; display:grid; place-items:center; border-radius:50%; background:#eaf4f1; color:var(--teal-dark); font:19px var(--serif); }
+    .role { color:var(--teal-dark); font-size:9px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    .person h3 { font:500 24px var(--serif); margin:7px 0 4px; }
+    .person p { color:var(--muted); font-size:12px; margin:0; }
+    .person a { display:inline-block; margin-top:14px; color:var(--teal-dark); font-size:11px; font-weight:700; text-decoration:none; }
+    .updates { background:#f2f5f2; }
+    .news-grid { display:grid; grid-template-columns:1.05fr .95fr; gap:18px; }
+    .news-main { background:var(--navy); color:white; padding:37px; min-height:255px; display:flex; flex-direction:column; justify-content:space-between; }
+    .news-date { color:var(--teal); font-size:10px; letter-spacing:.16em; font-weight:800; }
+    .news-main h3 { font:500 30px/1.2 var(--serif); max-width:500px; margin:22px 0 10px; }
+    .news-main p { color:#b6c4c9; font-size:12px; margin:0; }
+    .news-main a { color:var(--teal); font-size:11px; text-decoration:none; font-weight:800; margin-top:23px; }
+    .outputs { padding:35px; background:white; border:1px solid var(--line); display:flex; flex-direction:column; justify-content:space-between; }
+    .outputs .role { color:var(--teal-dark); }
+    .outputs h3 { font:500 27px var(--serif); margin:13px 0; }
+    .outputs p { color:var(--muted); font-size:12px; margin:0; }
+    .contact { background:var(--navy); color:white; }
+    .contact h2 { color:white; }
+    .contact .section-intro { color:#aebdc5; }
+    .contact-grid { display:grid; grid-template-columns:1.05fr .95fr; gap:70px; align-items:start; }
+    .contact-card { border-top:1px solid rgba(255,255,255,.2); padding-top:22px; }
+    .contact-label { color:var(--teal); font-size:9px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    .contact-card h3 { font:500 25px var(--serif); margin:9px 0 4px; }
+    .contact-card p { color:#b1c0c7; font-size:12px; margin:0; }
+    .contact-card a { display:inline-block; color:var(--teal); margin-top:15px; text-decoration:none; font-size:13px; }
+    .address { color:#b1c0c7; font-size:12px; border-left:1px solid var(--teal); padding-left:22px; margin-top:5px; }
+    footer { background:#0a1520; color:#81949e; padding:24px 0; font-size:10px; }
+    footer .wrap { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    footer a { color:#b9c9ce; text-decoration:none; }
+    .backtop { color:var(--teal); }
+    @media (max-width: 900px) {
+      .navlinks { gap:13px; }
+      .navlinks a { font-size:10px; }
+      .brand { min-width:180px; }
+      .section-head { grid-template-columns:.45fr 1.55fr; gap:25px; }
+      .team-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 700px) {
+      .wrap { width:min(100% - 34px, var(--max)); }
+      .topline .wrap { font-size:9px; }
+      .nav { min-height:67px; }
+      .menu-btn { display:block; }
+      .navlinks { display:none; position:absolute; top:67px; left:0; right:0; padding:18px 24px 23px; background:var(--navy); flex-direction:column; align-items:flex-start; border-top:1px solid rgba(255,255,255,.1); }
+      .navlinks.open { display:flex; }
+      .navlinks a { font-size:12px; }
+      .hero-grid { grid-template-columns:1fr; padding-top:70px; padding-bottom:45px; }
+      h1 { font-size:47px; }
+      .meta-grid { grid-template-columns:1fr 1fr; }
+      .meta-item { padding:16px 10px 17px 0; }
+      .meta-item:not(:first-child) { padding-left:14px; }
+      .meta-item:nth-child(2) { border-right:0; }
+      .meta-item:nth-child(3), .meta-item:nth-child(4) { border-top:1px solid rgba(255,255,255,.1); }
+      section { padding:73px 0; }
+      .section-head, .about-content, .contact-grid { grid-template-columns:1fr; gap:22px; }
+      .section-head { margin-bottom:36px; }
+      .stages { grid-template-columns:1fr; }
+      .stage, .stage:not(:first-child) { padding:20px 0; border-left:0; border-bottom:1px solid var(--line); }
+      .stage:last-child { border-bottom:0; }
+      .research-grid, .team-grid, .news-grid { grid-template-columns:1fr; }
+      .research-card { min-height:0; }
+      .person { padding:23px; }
+      .news-main { min-height:230px; padding:28px; }
+      .outputs { min-height:220px; padding:28px; }
+      footer .wrap { flex-direction:column; align-items:flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } *, *::before, *::after { transition:none !important; } }
+  </style>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <a href="https://www.aybu.edu.tr/" target="_blank" rel="noopener">ANKARA YILDIRIM BEYAZIT ÜNİVERSİTESİ</a>
+      <span data-tr="Bilimden sürdürülebilir geleceğe" data-en="From science to a sustainable future">Bilimden sürdürülebilir geleceğe</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Proje ana sayfa">
+        <span><strong>224M281</strong><small>TÜBİTAK 1001 · RESEARCH PROJECT</small></span>
+      </a>
+      <nav class="navlinks" id="navlinks">
+        <a href="#about" data-tr="Proje hakkında" data-en="About">Proje hakkında</a>
+        <a href="#research" data-tr="Araştırma" data-en="Research">Araştırma</a>
+        <a href="#team" data-tr="Ekip" data-en="Team">Ekip</a>
+        <a href="#updates" data-tr="Gelişmeler" data-en="Updates">Gelişmeler</a>
+        <a href="#contact" data-tr="İletişim" data-en="Contact">İletişim</a>
+      </nav>
+      <div class="navtools">
+        <button class="lang active" data-lang="tr" aria-label="Türkçe">TR</button>
+        <button class="lang" data-lang="en" aria-label="English">EN</button>
+        <button class="menu-btn" id="menuBtn" aria-label="Menüyü aç">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" style="padding:0">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow" data-tr="Malzemeden enerjiye" data-en="From materials to energy">Malzemeden enerjiye</div>
+          <h1 data-tr="Yakıt hücreleri için <em>nanolif</em> teknolojisi." data-en="Nanofiber technology for <em>fuel cells</em>.">Yakıt hücreleri için <em>nanolif</em> teknolojisi.</h1>
+          <p class="hero-copy" data-tr="PEM yakıt hücrelerinde tek katmanlı, yüksek performanslı gaz difüzyon katmanları ve elektrotlar geliştiriyoruz." data-en="We develop single-layer, high-performance gas diffusion layers and electrodes for PEM fuel cells.">PEM yakıt hücrelerinde tek katmanlı, yüksek performanslı gaz difüzyon katmanları ve elektrotlar geliştiriyoruz.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#about"><span data-tr="Projeyi keşfet" data-en="Explore the project">Projeyi keşfet</span> <span>↗</span></a>
+            <a class="btn btn-outline" href="#team"><span data-tr="Araştırma ekibi" data-en="Research team">Araştırma ekibi</span> <span>→</span></a>
+          </div>
+          <p class="hero-note" data-tr="TÜBİTAK 1001 desteğiyle · Ankara Yıldırım Beyazıt Üniversitesi" data-en="Supported by TÜBİTAK 1001 · Ankara Yıldırım Beyazıt University">TÜBİTAK 1001 desteğiyle · Ankara Yıldırım Beyazıt Üniversitesi</p>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <div class="wrap meta-grid">
+          <div class="meta-item"><span data-tr="Destek programı" data-en="Support programme">Destek programı</span><strong>TÜBİTAK 1001</strong></div>
+          <div class="meta-item"><span data-tr="Proje numarası" data-en="Project number">Proje numarası</span><strong>224M281</strong></div>
+          <div class="meta-item"><span data-tr="Proje dönemi" data-en="Project period">Proje dönemi</span><strong>2025 — 2027</strong></div>
+          <div class="meta-item"><span data-tr="Araştırma odağı" data-en="Research focus">Araştırma odağı</span><strong data-tr="PEM yakıt hücreleri" data-en="PEM fuel cells">PEM yakıt hücreleri</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-no">01 / <span data-tr="PROJE HAKKINDA" data-en="ABOUT THE PROJECT">PROJE HAKKINDA</span></div><div class="section-kicker" data-tr="Araştırma hedefi" data-en="Research objective">Araştırma hedefi</div></div>
+          <div><h2 data-tr="Küçük ölçekte tasarım. Büyük bir enerji hedefi." data-en="Design at a small scale. A major energy ambition.">Küçük ölçekte tasarım. Büyük bir enerji hedefi.</h2><p class="section-intro" data-tr="Polimer Elektrolit Membranlı Yakıt Hücreleri için Tek Katmanlı ve Yüksek Performanslı Gaz Difüzyon Katmanları ile Elektrotların Geliştirilmesi" data-en="Development of Single-Layer, High-Performance Gas Diffusion Layers and Electrodes for Polymer Electrolyte Membrane Fuel Cells">Polimer Elektrolit Membranlı Yakıt Hücreleri için Tek Katmanlı ve Yüksek Performanslı Gaz Difüzyon Katmanları ile Elektrotların Geliştirilmesi</p></div>
+        </div>
+        <div class="about-content">
+          <div>
+            <p class="project-title" data-tr="Nanolif temelli gaz difüzyon katmanları." data-en="Nanofiber-based gas diffusion layers.">Nanolif temelli gaz difüzyon katmanları.</p>
+            <p class="about-text" data-tr="Projemiz, PEM yakıt hücrelerinde kullanılmak üzere nanolif temelli gaz difüzyon katmanlarının geliştirilmesine odaklanıyor. Malzeme üretimini, yapısal karakterizasyonu ve hücre düzeyindeki performans değerlendirmesini bir araya getiriyoruz." data-en="Our project focuses on developing nanofiber-based gas diffusion layers for PEM fuel cells. We bring together material fabrication, structural characterization and cell-level performance evaluation.">Projemiz, PEM yakıt hücrelerinde kullanılmak üzere nanolif temelli gaz difüzyon katmanlarının geliştirilmesine odaklanıyor. Malzeme üretimini, yapısal karakterizasyonu ve hücre düzeyindeki performans değerlendirmesini bir araya getiriyoruz.</p>
+            <p class="about-text" data-tr="Amacımız; malzeme yapısı, elektriksel iletkenlik ve elektrokimyasal davranış arasındaki ilişkiyi inceleyerek yakıt hücrelerinin performansını geliştirmeye katkı sunmak." data-en="Our aim is to investigate the relationships between material structure, electrical conductivity and electrochemical behavior, contributing to improved fuel-cell performance.">Amacımız; malzeme yapısı, elektriksel iletkenlik ve elektrokimyasal davranış arasındaki ilişkiyi inceleyerek yakıt hücrelerinin performansını geliştirmeye katkı sunmak.</p>
+            <a class="text-link" href="https://avesis.aybu.edu.tr/project/details/49b8bb48-5d0e-4c93-ab14-08c297bf15ef/polimer-elektrolit-membranli-yakit-hucreleri-icin-tek-katmanli-ve-yuksek-performansli-gaz-difuzyon-katmanlari-ile-elektrotlarin-gelistirilmesi" target="_blank" rel="noopener"><span data-tr="Üniversitenin proje kaydı" data-en="University project record">Üniversitenin proje kaydı</span> ↗</a>
+          </div>
+          <div class="focus-card">
+            <div class="small-cap" data-tr="ARAŞTIRMA ODAĞI" data-en="RESEARCH FOCUS">ARAŞTIRMA ODAĞI</div>
+            <h3 data-tr="Malzeme yapısı, iletkenlik ve hücre performansı arasındaki ilişkiyi anlamak." data-en="Understanding the relationship between material structure, conductivity and cell performance.">Malzeme yapısı, iletkenlik ve hücre performansı arasındaki ilişkiyi anlamak.</h3>
+            <p data-tr="Üretim parametreleri ve malzeme özellikleri, yakıt hücresindeki işlevsel davranışla birlikte değerlendiriliyor." data-en="Fabrication parameters and material properties are evaluated alongside functional behavior in the fuel cell.">Üretim parametreleri ve malzeme özellikleri, yakıt hücresindeki işlevsel davranışla birlikte değerlendiriliyor.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="approach" id="research">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-no">02 / <span data-tr="ARAŞTIRMA YAKLAŞIMI" data-en="RESEARCH APPROACH">ARAŞTIRMA YAKLAŞIMI</span></div><div class="section-kicker" data-tr="Üretimden değerlendirmeye" data-en="From fabrication to evaluation">Üretimden değerlendirmeye</div></div>
+          <div><h2 data-tr="Liften hücreye." data-en="From fiber to cell.">Liften hücreye.</h2><p class="section-intro" data-tr="Üretim, karakterizasyon ve performans testleriyle malzemeyi farklı ölçeklerde inceliyoruz." data-en="We investigate the material at different scales through fabrication, characterization and performance testing.">Üretim, karakterizasyon ve performans testleriyle malzemeyi farklı ölçeklerde inceliyoruz.</p></div>
+        </div>
+        <div class="stages">
+          <div class="stage"><div class="stage-num">01</div><h3 data-tr="Nanolif üretimi" data-en="Nanofiber fabrication">Nanolif üretimi</h3></div>
+          <div class="stage"><div class="stage-num">02</div><h3 data-tr="Yapısal karakterizasyon" data-en="Structural characterization">Yapısal karakterizasyon</h3></div>
+          <div class="stage"><div class="stage-num">03</div><h3 data-tr="Hücre performansı" data-en="Cell Performance">Hücre performansı</h3></div>
+        </div>
+        <div class="research-grid">
+          <article class="research-card"><div class="card-symbol">01</div><div class="card-tag" data-tr="ELEKTROEĞİRME · İLETKEN POLİMERLER" data-en="ELECTROSPINNING · CONDUCTIVE POLYMERS">ELEKTROEĞİRME · İLETKEN POLİMERLER</div><h3 data-tr="Nanolif temelli katmanlar geliştiriyoruz." data-en="Developing nanofiber-based layers.">Nanolif temelli katmanlar geliştiriyoruz.</h3><p data-tr="Elektroeğirme yöntemiyle üretilen polimer nanolifleri, iletken polimer kaplamalarla işlevselleştiriyoruz. Tek katmanlı gaz difüzyon katmanları için malzeme seçeneklerini inceliyoruz." data-en="We functionalize electrospun polymer nanofibers with conductive polymer coatings. We investigate material options for single-layer gas diffusion layers.">Elektroeğirme yöntemiyle üretilen polimer nanolifleri, iletken polimer kaplamalarla işlevselleştiriyoruz. Tek katmanlı gaz difüzyon katmanları için malzeme seçeneklerini inceliyoruz.</p></article>
+          <article class="research-card"><div class="card-symbol">02</div><div class="card-tag">SEM · XRD · FTIR · RAMAN</div><h3 data-tr="Malzemenin yapısını görünür kılıyoruz." data-en="Revealing the material structure.">Malzemenin yapısını görünür kılıyoruz.</h3><p data-tr="Lif morfolojisini, kimyasal yapıyı ve kaplama özelliklerini farklı karakterizasyon yöntemleriyle inceliyoruz. Elektriksel direnç ölçümleriyle üretim koşulları ve iletkenlik arasındaki ilişkiyi değerlendiriyoruz." data-en="We examine fiber morphology, chemical structure and coating characteristics using different characterization methods. Electrical resistance measurements help us evaluate the relationship between fabrication conditions and conductivity.">Lif morfolojisini, kimyasal yapıyı ve kaplama özelliklerini farklı karakterizasyon yöntemleriyle inceliyoruz. Elektriksel direnç ölçümleriyle üretim koşulları ve iletkenlik arasındaki ilişkiyi değerlendiriyoruz.</p></article>
+          <article class="research-card"><div class="card-symbol">03</div><div class="card-tag" data-tr="ELEKTROKİMYASAL DEĞERLENDİRME" data-en="ELECTROCHEMICAL EVALUATION">ELEKTROKİMYASAL DEĞERLENDİRME</div><h3 data-tr="Malzeme davranışını hücrede değerlendiriyoruz." data-en="Evaluating material behavior in the cell.">Malzeme davranışını hücrede değerlendiriyoruz.</h3><p data-tr="Geliştirilen katmanları yakıt hücrelerinde test ederek polarizasyon ve güç yoğunluğu davranışlarını inceliyoruz. Elde edilen bulguları malzeme geliştirme çalışmalarına geri besliyoruz." data-en="We test the developed layers in fuel cells and investigate polarization and power-density behavior. The findings inform further material development.">Geliştirilen katmanları yakıt hücrelerinde test ederek polarizasyon ve güç yoğunluğu davranışlarını inceliyoruz. Elde edilen bulguları malzeme geliştirme çalışmalarına geri besliyoruz.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="team" id="team">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-no">03 / <span data-tr="ARAŞTIRMA EKİBİ" data-en="RESEARCH TEAM">ARAŞTIRMA EKİBİ</span></div><div class="section-kicker" data-tr="Birlikte araştırıyoruz" data-en="Researching together">Birlikte araştırıyoruz</div></div>
+          <div><h2 data-tr="Disiplinler bir arada." data-en="Disciplines working together.">Disiplinler bir arada.</h2><p class="section-intro" data-tr="Malzeme bilimi ve yakıt hücresi araştırmalarını ortak bir hedef etrafında buluşturuyoruz." data-en="We bring materials science and fuel-cell research together around a shared goal.">Malzeme bilimi ve yakıt hücresi araştırmalarını ortak bir hedef etrafında buluşturuyoruz.</p></div>
+        </div>
+        <div class="team-grid">
+          <article class="person"><div class="initials">ŞA</div><div><div class="role" data-tr="Proje yürütücüsü" data-en="Principal investigator">Proje yürütücüsü</div><h3>Doç. Dr. Şerife Akkoyun</h3><p data-tr="Metalurji ve Malzeme Mühendisliği<br>Ankara Yıldırım Beyazıt Üniversitesi" data-en="Metallurgical and Materials Engineering<br>Ankara Yıldırım Beyazıt University">Metalurji ve Malzeme Mühendisliği<br>Ankara Yıldırım Beyazıt Üniversitesi</p><a href="https://avesis.aybu.edu.tr/sakkoyun" target="_blank" rel="noopener" data-tr="Akademik profil ↗" data-en="Academic profile ↗">Akademik profil ↗</a></div></article>
+          <article class="person"><div class="initials">SÇ</div><div><div class="role" data-tr="Araştırmacı" data-en="Researcher">Araştırmacı</div><h3>Prof. Dr. Selahattin Çelik</h3><p data-tr="Makine Mühendisliği<br>Ankara Yıldırım Beyazıt Üniversitesi" data-en="Mechanical Engineering<br>Ankara Yıldırım Beyazıt University">Makine Mühendisliği<br>Ankara Yıldırım Beyazıt Üniversitesi</p><a href="https://avesis.aybu.edu.tr/selahattincelik" target="_blank" rel="noopener" data-tr="Akademik profil ↗" data-en="Academic profile ↗">Akademik profil ↗</a></div></article>
+          <article class="person"><div class="initials">MA</div><div><div class="role" data-tr="Araştırmacı" data-en="Researcher">Araştırmacı</div><h3 data-tr="Arş. Gör. Mustafa Altay Karacaoğlu" data-en="Res. Assist. Mustafa Altay Karacaoğlu">Arş. Gör. Mustafa Altay Karacaoğlu</h3><p data-tr="Metalurji ve Malzeme Mühendisliği<br>Ankara Yıldırım Beyazıt Üniversitesi" data-en="Metallurgical and Materials Engineering<br>Ankara Yıldırım Beyazıt University">Metalurji ve Malzeme Mühendisliği<br>Ankara Yıldırım Beyazıt Üniversitesi</p></div></article>
+          <article class="person"><div class="initials">FÇ</div><div><div class="role" data-tr="Araştırmacı" data-en="Researcher">Araştırmacı</div><h3 data-tr="Arş. Gör. Furkan Çetiner" data-en="Res. Assist. Furkan Çetiner">Arş. Gör. Furkan Çetiner</h3><p data-tr="Makine Mühendisliği<br>Ankara Yıldırım Beyazıt Üniversitesi" data-en="Mechanical Engineering<br>Ankara Yıldırım Beyazıt University">Makine Mühendisliği<br>Ankara Yıldırım Beyazıt Üniversitesi</p></div></article>
+          <article class="person"><div class="initials">RAŞ</div><div><div class="role" data-tr="Araştırmacı" data-en="Researcher">Araştırmacı</div><h3>Rümeysa Azra Şafak</h3><p data-tr="Metalurji ve Malzeme Mühendisliği<br>Ankara Yıldırım Beyazıt Üniversitesi" data-en="Metallurgical and Materials Engineering<br>Ankara Yıldırım Beyazıt University">Metalurji ve Malzeme Mühendisliği<br>Ankara Yıldırım Beyazıt Üniversitesi</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="updates" id="updates">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-no">04 / <span data-tr="PROJEDEN GELİŞMELER" data-en="PROJECT UPDATES">PROJEDEN GELİŞMELER</span></div><div class="section-kicker" data-tr="Haberler ve çıktılar" data-en="News and outputs">Haberler ve çıktılar</div></div>
+          <div><h2 data-tr="Haberler ve bilimsel çıktılar." data-en="News and scientific outputs.">Haberler ve bilimsel çıktılar.</h2><p class="section-intro" data-tr="Proje sürecindeki gelişmeleri ve bilimsel çıktıları burada paylaşıyoruz." data-en="Updates from the project and scientific outputs are shared here.">Proje sürecindeki gelişmeleri ve bilimsel çıktıları burada paylaşıyoruz.</p></div>
+        </div>
+        <div class="news-grid">
+          <article class="news-main"><div><div class="news-date" data-tr="PROJE HABERİ · 07 OCAK 2025" data-en="PROJECT NEWS · 07 JANUARY 2025">PROJE HABERİ · 07 OCAK 2025</div><h3 data-tr="Projemiz TÜBİTAK 1001 desteği almaya hak kazandı." data-en="Our project has been awarded TÜBİTAK 1001 funding.">Projemiz TÜBİTAK 1001 desteği almaya hak kazandı.</h3><p data-tr="Projenin desteklenmesine ilişkin duyuru, üniversitemizin H2TEAM sayfasında yayımlandı." data-en="The announcement about the project award was published on the university's H2TEAM page.">Projenin desteklenmesine ilişkin duyuru, üniversitemizin H2TEAM sayfasında yayımlandı.</p></div><a href="https://www.aybu.edu.tr/h2team/tr/haber/19063" target="_blank" rel="noopener"><span data-tr="Üniversite duyurusunu oku" data-en="Read the university announcement">Üniversite duyurusunu oku</span> ↗</a></article>
+          <article class="outputs"><div><div class="role" data-tr="YAYINLAR & BİLDİRİLER" data-en="PUBLICATIONS & PRESENTATIONS">YAYINLAR & BİLDİRİLER</div><h3 data-tr="Bilgiyi paylaşarak çoğaltıyoruz." data-en="Knowledge grows when shared.">Bilgiyi paylaşarak çoğaltıyoruz.</h3><p data-tr="Proje kapsamında paylaşıma açılan makale, bildiri ve diğer bilimsel çıktılar bu bölümde yer alacak." data-en="Articles, conference papers and other scientific outputs made available through the project will be listed here.">Proje kapsamında paylaşıma açılan makale, bildiri ve diğer bilimsel çıktılar bu bölümde yer alacak.</p></div><a class="text-link" href="#contact"><span data-tr="Proje hakkında bilgi alın" data-en="Enquire about the project">Proje hakkında bilgi alın</span> →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-no">05 / <span data-tr="İLETİŞİM" data-en="CONTACT">İLETİŞİM</span></div><div class="section-kicker" data-tr="Bizimle iletişime geçin" data-en="Get in touch">Bizimle iletişime geçin</div></div>
+          <div><h2 data-tr="Bilim için iletişimde kalalım." data-en="Let's stay connected for science.">Bilim için iletişimde kalalım.</h2><p class="section-intro" data-tr="Proje ve araştırma çalışmalarımız hakkında bilgi almak için bizimle iletişime geçebilirsiniz." data-en="Please contact us for further information about the project and our research activities.">Proje ve araştırma çalışmalarımız hakkında bilgi almak için bizimle iletişime geçebilirsiniz.</p></div>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card"><div class="contact-label" data-tr="PROJE YÜRÜTÜCÜSÜ" data-en="PRINCIPAL INVESTIGATOR">PROJE YÜRÜTÜCÜSÜ</div><h3>Doç. Dr. Şerife Akkoyun</h3><p>Ankara Yıldırım Beyazıt Üniversitesi</p><a href="mailto:serife.akkoyun@aybu.edu.tr">serife.akkoyun@aybu.edu.tr ↗</a></div>
+          <div class="address">Ankara Yıldırım Beyazıt Üniversitesi<br>Metalurji ve Malzeme Mühendisliği<br>Ankara, Türkiye<br><br><a href="https://www.aybu.edu.tr/" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:none">www.aybu.edu.tr ↗</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><span data-tr="Bu proje, TÜBİTAK 1001 programı kapsamında desteklenmektedir. · © 2026 · 224M281 Araştırma Projesi" data-en="This project is supported by the TÜBİTAK 1001 programme. · © 2026 · 224M281 Research Project">Bu proje, TÜBİTAK 1001 programı kapsamında desteklenmektedir. · © 2026 · 224M281 Araştırma Projesi</span><a class="backtop" href="#top" data-tr="Başa dön ↑" data-en="Back to top ↑">Başa dön ↑</a></div>
+  </footer>
+
+  <script>
+    const langButtons = document.querySelectorAll('.lang');
+    function setLanguage(lang) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-tr][data-en]').forEach(el => {
+        const value = el.getAttribute(`data-${lang}`);
+        if (value !== null) el.innerHTML = value;
+      });
+      langButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
+      localStorage.setItem('site-language', lang);
+    }
+    langButtons.forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
+    const savedLanguage = localStorage.getItem('site-language');
+    if (savedLanguage === 'en') setLanguage('en');
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('navlinks').classList.toggle('open');
+    });
+    document.querySelectorAll('.navlinks a').forEach(link => link.addEventListener('click', () => {
+      document.getElementById('navlinks').classList.remove('open');
+    }));
+  </script>
+</body>
+</html>
